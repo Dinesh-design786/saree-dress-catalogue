@@ -1,0 +1,8 @@
+.preview/
+references/
+.catalogue-env/
+.hf-cache/
+.models/
+.refinement/
+.uv-cache/
+__pycache__/

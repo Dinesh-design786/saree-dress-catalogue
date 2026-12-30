@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three fashion renders from a local pipeline that keeps garment pixels fixed during refinement.">
+  <title>One saree, one dress, three pictures</title>
+  <style>
+    :root { color-scheme: light; background: #f5f0e7; color: #25241e; font-family: system-ui, sans-serif; }
+    body { margin: 0 auto; padding: clamp(1rem, 5vw, 4rem); max-width: 86rem; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
+    h1 { font: 400 clamp(2.55rem, 6vw, 5.25rem)/.98 Georgia, serif; letter-spacing: -.045em; margin: 0; max-width: 13ch; }
+    a { color: #125570; text-underline-offset: .24em; }
+    a:focus-visible { outline: 2px solid #125570; outline-offset: 4px; }
+    .gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,1.75rem); }
+    figure { margin: 0; }
+    figure a { display: block; }
+    img { display: block; width: 100%; height: auto; background: #e9dfd0; }
+    figcaption { padding-top: .85rem; font: 400 1.45rem Georgia, serif; }
+    footer { border-top: 1px solid #d6cdbf; margin-top: 2.5rem; padding-top: 1rem; max-width: 68ch; line-height: 1.65; }
+    footer p { margin: 0; }
+    @media (max-width: 670px) { .gallery { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>One saree, one dress, three pictures</h1>
+    <a href="https://github.com/Dinesh-design786/saree-dress-catalogue">View source code</a>
+  </header>
+  <main class="gallery" aria-label="Catalogue renders">
+    <figure>
+      <a href="images/01-saree-front.png"><img src="images/01-saree-front.png" width="1080" height="1440" alt="Full-length front view of a blue saree with a cream medallion pallu reaching the floor"></a>
+      <figcaption>Saree, front view</figcaption>
+    </figure>
+    <figure>
+      <a href="images/02-saree-side.png"><img src="images/02-saree-side.png" width="1080" height="1440" alt="Side view of the same blue saree and its patterned pallu"></a>
+      <figcaption>Saree, side view</figcaption>
+    </figure>
+    <figure>
+      <a href="images/03-dress-mannequin.png"><img src="images/03-dress-mannequin.png" width="1080" height="1440" alt="Teal embroidered kurta, trousers and dupatta on a headless dress form"></a>
+      <figcaption>Dress set, mannequin</figcaption>
+    </figure>
+  </main>
+  <footer>
+    <p>These stylized renders combine photographed garment textures with procedural geometry and locally run Stable Diffusion 1.5 refinement. The refinement preserves the garment pixels from the base renders.</p>
+  </footer>
+</body>
+</html>
