@@ -49,3 +49,13 @@ The refined PNGs go to `catalogue/`. Run with `--device cuda` on a supported NVI
 
 
 
+
+## Colab T4 refinement with SDXL
+
+`colab_catalogue.py` uses [SDXL Inpainting 0.1](https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1) with Diffusers and PyTorch. This pass was run in a private Colab T4 session. The checkpoint uses the [CreativeML Open RAIL++-M license](licenses/CreativeML-Open-RAIL-PlusPlus-M.md).
+
+1. Generate the derived inputs locally using `render.ps1 -Output .refinement/base -Masks .refinement/masks`.
+2. In a private Colab GPU runtime, put the three derived `base/` PNGs and three `masks/` PNGs inside `/content/catalogue-input/`. Upload `colab_catalogue.py` to `/content/`. Keep the original studio photographs local.
+3. With PyTorch, Diffusers, Transformers, Accelerate, Pillow and NumPy installed, run `!python /content/colab_catalogue.py` in the notebook. The three PNGs are written to `/content/catalogue-final/`.
+
+The script inpaints the adult model, mannequin and backdrop, restores the precise warped garment pixels, and verifies the restoration. A final matte removes stray generated trim outside the garment mask in the front saree and dress views. The finishing coordinates match the 1080 × 1440 guides.
